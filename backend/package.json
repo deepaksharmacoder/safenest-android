@@ -1,0 +1,10 @@
+{
+  "name": "safenest-sync-backend",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js REST sync backend for SafeNest Parent & Child devices.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_server.js"
+  }
+}
