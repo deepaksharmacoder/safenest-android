@@ -27,12 +27,10 @@ android {
         create("parent") {
             dimension = "role"
             applicationIdSuffix = ".parent"
-            resValue("string", "app_name", "SafeNest Parent")
         }
         create("child") {
             dimension = "role"
             applicationIdSuffix = ".child"
-            resValue("string", "app_name", "SafeNest Child")
         }
     }
 
