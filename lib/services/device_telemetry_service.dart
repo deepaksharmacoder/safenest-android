@@ -15,8 +15,11 @@ class DeviceTelemetryService {
   static const MethodChannel _platform =
       MethodChannel('com.safenest/safety_platform');
 
+  final bool enabled;
   final Battery _battery = Battery();
   final Connectivity _connectivity = Connectivity();
+
+  DeviceTelemetryService({this.enabled = true});
 
   StreamSubscription<Position>? _positionSub;
   StreamSubscription<BatteryState>? _batterySub;
@@ -36,6 +39,7 @@ class DeviceTelemetryService {
     }) onHealthUpdate,
   }) async {
     await stopMonitoring();
+    if (!enabled) return;
 
     // 1. Show persistent visible Android notification (transparent monitoring)
     await setProtectionNotification(
@@ -137,6 +141,7 @@ class DeviceTelemetryService {
     required String title,
     required String body,
   }) async {
+    if (!enabled) return;
     try {
       await _platform.invokeMethod('setProtectionNotification', {
         'active': active,
@@ -147,12 +152,14 @@ class DeviceTelemetryService {
   }
 
   Future<void> setLoudRing(bool active) async {
+    if (!enabled) return;
     try {
       await _platform.invokeMethod('setLoudRing', {'active': active});
     } catch (_) {}
   }
 
   Future<bool> dialPhoneNumber(String phone) async {
+    if (!enabled) return false;
     try {
       final sanitized = phone.replaceAll(RegExp(r'[^0-9+]'), '');
       final uri = Uri(scheme: 'tel', path: sanitized);

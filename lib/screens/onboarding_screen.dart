@@ -260,6 +260,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                         const SizedBox(height: 6),
                         CheckboxListTile(
+                          key: const Key('consent_checkbox'),
                           contentPadding: EdgeInsets.zero,
                           value: _consentAccepted,
                           onChanged: (v) =>
@@ -280,6 +281,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: double.infinity,
                     height: 50,
                     child: FilledButton.icon(
+                      key: const Key('activate_btn'),
                       onPressed: _consentAccepted
                           ? () => widget.controller.completeOnboarding(
                                 role: _selectedRole,

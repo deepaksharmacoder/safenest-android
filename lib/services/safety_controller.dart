@@ -391,8 +391,9 @@ class SafetyController extends ChangeNotifier {
             'Device configured in ${effectiveRole.name.toUpperCase()} mode with explicit consent.',
       ),
     );
-    if (serverUrl != null && serverUrl.trim().isNotEmpty) {
-      await configureBackend(url: serverUrl, enabled: enableSync);
+    notifyListeners();
+    if (enableSync && serverUrl != null && serverUrl.trim().isNotEmpty) {
+      await configureBackend(url: serverUrl, enabled: true);
     }
     if (effectiveRole == AppRole.child) {
       await _startHardwareTelemetry();

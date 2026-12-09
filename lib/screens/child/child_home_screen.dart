@@ -243,6 +243,7 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                     width: double.infinity,
                     height: 48,
                     child: FilledButton(
+                      key: const Key('sos_trigger_btn'),
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.white,
                         foregroundColor: const Color(0xFFDC2626),
