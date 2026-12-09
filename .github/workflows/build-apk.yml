@@ -22,20 +22,36 @@ jobs:
 
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test --timeout 30s
+      - name: Run Flutter tests
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter test --timeout 30s -r expanded 2>&1 | tee test.log; then
+            ERR=$(tail -n 45 test.log | tr '\n' ' ')
+            echo "::error title=Flutter Test Error::$ERR"
+            exit 1
+          fi
       - run: node backend/test_server.js
 
       - name: Build Parent Release APK
         shell: bash
         run: |
           set -o pipefail
-          flutter build apk --release --flavor parent -t lib/main_parent.dart
+          if ! flutter build apk --release --flavor parent -t lib/main_parent.dart 2>&1 | tee parent-apk.log; then
+            ERR=$(tail -n 45 parent-apk.log | tr '\n' ' ')
+            echo "::error title=Parent APK Build Error::$ERR"
+            exit 1
+          fi
 
       - name: Build Child Release APK
         shell: bash
         run: |
           set -o pipefail
-          flutter build apk --release --flavor child -t lib/main_child.dart
+          if ! flutter build apk --release --flavor child -t lib/main_child.dart 2>&1 | tee child-apk.log; then
+            ERR=$(tail -n 45 child-apk.log | tr '\n' ' ')
+            echo "::error title=Child APK Build Error::$ERR"
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
