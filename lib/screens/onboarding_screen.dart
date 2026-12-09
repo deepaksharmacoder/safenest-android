@@ -146,13 +146,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             color: const Color(0xFF1D4ED8),
                           ),
                           const SizedBox(width: 10),
-                          Text(
-                            _selectedRole == AppRole.parent
-                                ? 'SafeNest Parent App Setup'
-                                : 'SafeNest Child App Setup',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF1E3A8A),
+                          Expanded(
+                            child: Text(
+                              _selectedRole == AppRole.parent
+                                  ? 'SafeNest Parent App Setup'
+                                  : 'SafeNest Child App Setup',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF1E3A8A),
+                              ),
                             ),
                           ),
                         ],
@@ -227,53 +229,57 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF0FDF4),
+                  Material(
+                    color: const Color(0xFFF0FDF4),
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFBBF7D0)),
+                      side: const BorderSide(color: Color(0xFFBBF7D0)),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Row(
-                          children: [
-                            Icon(Icons.verified_user,
-                                color: Color(0xFF15803D), size: 20),
-                            SizedBox(width: 8),
-                            Text(
-                              'Transparency & Consent Disclosure',
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Row(
+                            children: [
+                              Icon(Icons.verified_user,
+                                  color: Color(0xFF15803D), size: 20),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'Transparency & Consent Disclosure',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF166534),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            '• Child device always shows a visible notification when GPS & safety guardrails are active.\n'
+                            '• SOS & Check-In audio/video calls are always visible with clear OS indicators—never hidden.\n'
+                            '• Both parent and child can view the shared safety activity log.',
+                            style: TextStyle(fontSize: 12.5, height: 1.45),
+                          ),
+                          const SizedBox(height: 6),
+                          CheckboxListTile(
+                            key: const Key('consent_checkbox'),
+                            contentPadding: EdgeInsets.zero,
+                            value: _consentAccepted,
+                            onChanged: (v) =>
+                                setState(() => _consentAccepted = v ?? false),
+                            title: const Text(
+                              'I confirm this app is used transparently for family child safety with consent.',
                               style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF166534),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        const Text(
-                          '• Child device always shows a visible notification when GPS & safety guardrails are active.\n'
-                          '• SOS & Check-In audio/video calls are always visible with clear OS indicators—never hidden.\n'
-                          '• Both parent and child can view the shared safety activity log.',
-                          style: TextStyle(fontSize: 12.5, height: 1.45),
-                        ),
-                        const SizedBox(height: 6),
-                        CheckboxListTile(
-                          key: const Key('consent_checkbox'),
-                          contentPadding: EdgeInsets.zero,
-                          value: _consentAccepted,
-                          onChanged: (v) =>
-                              setState(() => _consentAccepted = v ?? false),
-                          title: const Text(
-                            'I confirm this app is used transparently for family child safety with consent.',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 18),

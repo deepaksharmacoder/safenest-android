@@ -499,11 +499,13 @@ class _PendingCheckInCard extends StatelessWidget {
               children: [
                 Icon(Icons.mark_chat_unread, color: Color(0xFF1D4ED8)),
                 SizedBox(width: 8),
-                Text(
-                  'Parent Safety Check-In Request',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E3A8A),
+                Expanded(
+                  child: Text(
+                    'Parent Safety Check-In Request',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF1E3A8A),
+                    ),
                   ),
                 ),
               ],
